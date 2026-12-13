@@ -15,4 +15,20 @@ typedef struct {
     char status[15];      /* "NORMAL", "WARNING", "OVERHEAT" */
 } Sensor;
 
+/* Init & Input */
+void initSensor(Sensor *s, const char kode[], const char nama[],
+                int jenis, float nilai, float batas);
+void inputSatuSensor(Sensor *s, int nomorUrut);
+
+/* Validator */
+int isValidSensor(const char kode[], const char nama[],
+                int jenis, float nilai, float batas);
+
+/* Komputasi */
+float konversiKeCelsius(int jenis, float nilai);
+float hitungPersentase(float tempAktual, float batas);
+void tentukanStatus(float persentase, char status[]);
+float hitungKelebihan(float tempAktual, float batas, float persentase);
+void prosesKomputasiSensor(Sensor *s);
+
 #endif
