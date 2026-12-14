@@ -24,6 +24,7 @@ void inputSatuSensor(Sensor *s, int nomorUrut);
 int isValidSensor(const char kode[], const char nama[],
                 int jenis, float nilai, float batas);
 
+
 /* Komputasi */
 float konversiKeCelsius(int jenis, float nilai);
 float hitungPersentase(float tempAktual, float batas);
