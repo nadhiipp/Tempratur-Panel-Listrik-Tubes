@@ -1,8 +1,4 @@
-/* ==========================================================
- * monitoring.h  -  ADT Monitoring (bagian ORANG B)
- * Isi: prototipe rekapitulasi, tampilan, dan operasi file.
- * Memakai tipe Sensor dari sensor.h.
- * ========================================================== */
+
 #ifndef MONITORING_H
 #define MONITORING_H
 

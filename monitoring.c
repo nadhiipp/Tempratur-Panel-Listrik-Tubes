@@ -3,7 +3,7 @@
 #include <string.h>
 #include "monitoring.h"
 
-/* ---- helper internal: ubah kode jenis (1/2/3) menjadi teks ---- */
+
 static const char *namaJenis(int jenis)
 {
     if (jenis == 1) return "Celsius";
