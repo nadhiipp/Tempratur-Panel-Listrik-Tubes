@@ -3,15 +3,6 @@
 #include <string.h>
 #include "monitoring.h"
 
-
-static const char *namaJenis(int jenis)
-{
-    if (jenis == 1) return "Celsius";
-    if (jenis == 2) return "Fahrenheit";
-    if (jenis == 3) return "Kelvin";
-    return "Tidak dikenal";
-}
-
 /* ==================== 4 FUNCTION REKAPITULASI ==================== */
 
 /* Rata-rata = total tempAktual / n.  const = array hanya dibaca. */
@@ -88,7 +79,7 @@ void tampilkanTabelSensor(const Sensor arr[], int n)
         printf("%-6s %-26s %-12s %12.2f %10.2f %10.2f  %-8s\n",
                arr[i].kode,
                arr[i].namaPanel,
-               namaJenis(arr[i].jenisSensor),
+               arr[i].jenisSensor,
                arr[i].nilaiSensor,
                arr[i].batasTemp,
                arr[i].tempAktual,
@@ -113,7 +104,7 @@ void tampilkanRekapitulasi(const Sensor arr[], int n)
         printf("Sensor dengan Temperatur Tertinggi:\n");
         printf("  Kode Sensor          : %s\n",       arr[idx].kode);
         printf("  Nama Panel           : %s\n",       arr[idx].namaPanel);
-        printf("  Jenis Sensor         : %s\n",       namaJenis(arr[idx].jenisSensor));
+        printf("  Jenis Sensor         : %s\n",       arr[idx].jenisSensor);
         printf("  Temperatur Aktual    : %.2f °C\n",  arr[idx].tempAktual);
         printf("  Batas Temperatur     : %.2f °C\n",  arr[idx].batasTemp);
         printf("  Kelebihan Temperatur : %.2f °C\n",  arr[idx].kelebihan);
@@ -136,7 +127,7 @@ void simpanDataKeFile(const Sensor arr[], int n, const char *namaFile)
         return;
     }
     for (i = 0; i < n; i++) {
-        fprintf(fp, "%s;%s;%d;%.2f;%.2f;%.2f;%.2f;%.2f;%s\n",
+        fprintf(fp, "%s;%s;%s;%.2f;%.2f;%.2f;%.2f;%.2f;%s\n",
                 arr[i].kode, arr[i].namaPanel, arr[i].jenisSensor,
                 arr[i].nilaiSensor, arr[i].batasTemp, arr[i].tempAktual,
                 arr[i].persentase, arr[i].kelebihan, arr[i].status);
@@ -160,11 +151,15 @@ void muatDataDariFile(Sensor arr[], int *n, const char *namaFile)
 
     while (*n < MAX_SENSOR && fgets(baris, sizeof(baris), fp) != NULL) {
         terbaca = sscanf(baris,
-                         "%9[^;];%49[^;];%d;%f;%f;%f;%f;%f;%14[^\n]",
-                         tmp.kode, tmp.namaPanel, &tmp.jenisSensor,
+                         "%9[^;];%49[^;];%14[^;];%f;%f;%f;%f;%f;%14[^\n]",
+                         tmp.kode, tmp.namaPanel, tmp.jenisSensor,
                          &tmp.nilaiSensor, &tmp.batasTemp, &tmp.tempAktual,
                          &tmp.persentase, &tmp.kelebihan, tmp.status);
-        if (terbaca == 9) {                   
+        if (terbaca == 9) {
+            const char *jenisResmi = normalisasiJenisSensor(tmp.jenisSensor);
+            if (jenisResmi != NULL) {
+                strcpy(tmp.jenisSensor, jenisResmi);
+            }
             arr[*n] = tmp;
             (*n)++;
         }
