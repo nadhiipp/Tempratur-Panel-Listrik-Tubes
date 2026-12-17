@@ -1,0 +1,10 @@
+# Editor / clangd local config & cache
+compile_flags.txt
+.clangd
+.cache/
+compile_commands.json
+
+# Build artifacts
+*.exe
+*.o
+*.out

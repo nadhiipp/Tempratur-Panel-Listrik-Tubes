@@ -64,3 +64,37 @@ int isValidSensor(const char kode[], const char nama[],
     }
     return 1;
 }
+
+void inputSatuSensor(Sensor *s, int nomorUrut) {
+    char kode[10];
+    char nama[50];
+    char jenis[15];
+    float nilai, batas;
+    int valid;
+
+    do {
+        printf("\n--- Input Data Sensor ke-%d ---\n", nomorUrut);
+        printf("Kode Sensor (cth: T0%d)                  : ", nomorUrut);
+        scanf(" %9[^\n]", kode);
+
+        printf("Nama Panel                               : ");
+        scanf(" %49[^\n]", nama);
+
+        printf("Jenis Sensor (Celsius/Fahrenheit/Kelvin) : ");
+        scanf(" %14[^\n]", jenis);
+
+        printf("Nilai Sensor                             : ");
+        scanf("%f", &nilai);
+
+        printf("Batas Temperatur (C)                     : ");
+        scanf("%f", &batas);
+
+        valid = isValidSensor(kode, nama, jenis, nilai, batas);
+        if (!valid) {
+            printf("Data Sensor tidak Valid!\n");
+            printf("Ulangi pengisian data.\n");
+        }
+    } while (!valid);
+
+    initSensor(s, kode, nama, jenis, nilai, batas);
+}
