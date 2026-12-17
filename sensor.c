@@ -98,3 +98,46 @@ void inputSatuSensor(Sensor *s, int nomorUrut) {
 
     initSensor(s, kode, nama, jenis, nilai, batas);
 }
+
+float konversiKeCelsius(const char jenis[], float nilai) {
+    const char *jenisResmi = normalisasiJenisSensor(jenis);
+    if (jenisResmi == NULL) {
+        return 0.0f;
+    }
+    if (strcmp(jenisResmi, "Celsius") == 0) {
+        return nilai;
+    } else if (strcmp(jenisResmi, "Fahrenheit") == 0) {
+        return (nilai - 32.0f) * 5.0f / 9.0f;
+    } else if (strcmp(jenisResmi, "Kelvin") == 0) {
+        return nilai - 273.15f;
+    }
+    return 0.0f;
+}
+
+float hitungPersentase(float tempAktual, float batas) {
+    return (tempAktual / batas) * 100.0f;
+}
+
+void tentukanStatus(float persentase, char status[]) {
+    if (persentase < 80.0f) {
+        strcpy(status, "NORMAL");
+    } else if (persentase <= 100.0f) {
+        strcpy(status, "WARNING");
+    } else {
+        strcpy(status, "OVERHEAT");
+    }
+}
+
+float hitungKelebihan(float tempAktual, float batas, float persentase) {
+    if (persentase > 100.0f) {
+        return tempAktual - batas;
+    }
+    return 0.0f;
+}
+
+void prosesKomputasiSensor(Sensor *s) {
+    s->tempAktual = konversiKeCelsius(s->jenisSensor, s->nilaiSensor);
+    s->persentase = hitungPersentase(s->tempAktual, s->batasTemp);
+    tentukanStatus(s->persentase, s->status);
+    s->kelebihan  = hitungKelebihan(s->tempAktual, s->batasTemp, s->persentase);
+}
