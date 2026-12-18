@@ -1,9 +1,8 @@
-
 #include <stdio.h>
 #include <string.h>
 #include "monitoring.h"
 
-/* ==================== 4 FUNCTION REKAPITULASI ==================== */
+/* ====================4FUNCTION REKAPITULASI ==================== */
 
 /* Rata-rata = total tempAktual / n.  const = array hanya dibaca. */
 float hitungRataRataTemp(const Sensor arr[], int n)
@@ -11,7 +10,7 @@ float hitungRataRataTemp(const Sensor arr[], int n)
     float total = 0.0f;
     int i;
 
-    if (n <= 0) return 0.0f;                  /* cegah pembagian dengan 0 */
+    if (n <= 0) return 0.0f;/* cegah pembagian dengan 0 */
     for (i = 0; i < n; i++) {
         total += arr[i].tempAktual;
     }
@@ -92,8 +91,8 @@ void tampilkanRekapitulasi(const Sensor arr[], int n)
 {
     int idx;
 
-    printf("Rata-rata Temperatur : %.2f °C\n", hitungRataRataTemp(arr, n));
-    printf("Total Kelebihan      : %.2f °C\n", hitungTotalKelebihan(arr, n));
+    printf("Rata-rata Temperatur : %.2f C\n", hitungRataRataTemp(arr, n));
+    printf("Total Kelebihan      : %.2f C\n", hitungTotalKelebihan(arr, n));
     printf("Jumlah Sensor:\n");
     printf("  NORMAL   : %d\n", hitungJumlahByStatus(arr, n, "NORMAL"));
     printf("  WARNING  : %d\n", hitungJumlahByStatus(arr, n, "WARNING"));
@@ -105,9 +104,9 @@ void tampilkanRekapitulasi(const Sensor arr[], int n)
         printf("  Kode Sensor          : %s\n",       arr[idx].kode);
         printf("  Nama Panel           : %s\n",       arr[idx].namaPanel);
         printf("  Jenis Sensor         : %s\n",       arr[idx].jenisSensor);
-        printf("  Temperatur Aktual    : %.2f °C\n",  arr[idx].tempAktual);
-        printf("  Batas Temperatur     : %.2f °C\n",  arr[idx].batasTemp);
-        printf("  Kelebihan Temperatur : %.2f °C\n",  arr[idx].kelebihan);
+        printf("  Temperatur Aktual    : %.2f C\n",  arr[idx].tempAktual);
+        printf("  Batas Temperatur     : %.2f C\n",  arr[idx].batasTemp);
+        printf("  Kelebihan Temperatur : %.2f C\n",  arr[idx].kelebihan);
     } else {
         printf("Belum ada data sensor.\n");
     }
